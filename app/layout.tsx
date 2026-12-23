@@ -28,7 +28,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.gritgrow.co.uk"),
+  metadataBase: new URL("https://gritgrow.co.uk"),
   title: {
     default: "GritGrow | Marketing for Tradesmen",
     template: "%s | GritGrow",
