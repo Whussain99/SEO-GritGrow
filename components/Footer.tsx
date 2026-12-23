@@ -26,9 +26,6 @@ export default function Footer() {
               <li>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
-              <li>
-                <a href={site.phoneHref}>{site.phone}</a>
-              </li>
             </ul>
           </div>
         </div>

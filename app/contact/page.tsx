@@ -24,15 +24,6 @@ export default function ContactPage() {
 
           <aside className="grid" style={{ alignContent: "start" }}>
             <article className="card">
-              <span className="num">Call</span>
-              <h2>
-                <a href={site.phoneHref} style={{ textDecoration: "none" }}>
-                  {site.phone}
-                </a>
-              </h2>
-              <p>Mon to Fri, 8am to 6pm.</p>
-            </article>
-            <article className="card">
               <span className="num">Email</span>
               <h2>
                 <a

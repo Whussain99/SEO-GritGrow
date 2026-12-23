@@ -33,8 +33,8 @@ export default function HomePage() {
                   &rarr;
                 </span>
               </Link>
-              <Link className="text-link" href="/work">
-                See our work
+              <Link className="text-link" href="/services">
+                See our services
               </Link>
             </div>
             <p className="hero__scroll">Scroll to explore</p>
