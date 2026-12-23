@@ -77,9 +77,9 @@ export default function PrivacyPage() {
               may process data in the United States under appropriate safeguards.
             </li>
             <li>
-              <strong>Enquiry handling:</strong> [name of the form, email or CRM
-              service you use to receive enquiries]. [Add its data processing terms
-              reference here.]
+              <strong>Email delivery:</strong> Resend, Inc., which sends each enquiry
+              from our website to our inbox. Resend keeps a copy of these emails for
+              [number] days.
             </li>
           </ul>
           <p>We do not share your information with anyone else for their own purposes.</p>

@@ -34,3 +34,19 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Enquiry form setup
+
+The quote form sends each enquiry by email through [Resend](https://resend.com). Set these environment variables, locally in `.env.local` and in Vercel under **Settings → Environment Variables**:
+
+```
+RESEND_API_KEY=re_xxxxxxxx
+ENQUIRY_FROM=GritGrow <enquiries@gritgrow.co.uk>
+ENQUIRY_TO=mohammed.hussain@gritgrow.co.uk
+```
+
+- `RESEND_API_KEY`: created in the Resend dashboard. Keep it secret and never commit it.
+- `ENQUIRY_FROM`: must use a domain you have verified in Resend.
+- `ENQUIRY_TO`: where enquiries are delivered. Defaults to the address in `lib/site.ts` if not set.
+
+`.env.local` is ignored by Git, so your key stays off GitHub.

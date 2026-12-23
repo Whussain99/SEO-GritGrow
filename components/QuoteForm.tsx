@@ -2,54 +2,48 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { submitEnquiry, type EnquiryErrors, type EnquiryState } from "@/app/actions/enquiry";
 
-type FieldKey = "name" | "phone" | "email" | "trade" | "area" | "consent";
-type Errors = Partial<Record<FieldKey, string>>;
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const initial: EnquiryState = { status: "idle" };
 
 export default function QuoteForm() {
-  const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
+  const [state, setState] = useState<EnquiryState>(initial);
   const [sending, setSending] = useState(false);
+  const errors: EnquiryErrors = state.errors ?? {};
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = new FormData(form);
-    const get = (key: string) => String(data.get(key) ?? "").trim();
-
-    const next: Errors = {};
-    if (!get("name")) next.name = "Please enter your name.";
-    if (!get("phone")) next.phone = "Please enter a phone number.";
-    if (!EMAIL_RE.test(get("email"))) next.email = "Please enter a valid email address.";
-    if (!get("trade")) next.trade = "Please choose your trade.";
-    if (!get("area")) next.area = "Please enter your area.";
-    if (!data.get("consent")) {
-      next.consent = "Please tick the box so we can reply to you.";
-    }
-
-    setErrors(next);
-    if (Object.keys(next).length > 0) {
-      const firstKey = Object.keys(next)[0];
-      document.getElementById(firstKey)?.focus();
-      return;
-    }
-
     setSending(true);
-    // TODO: send the enquiry to your chosen form service or CRM here, e.g. a
-    // fetch() to its endpoint. Only send the fields listed in the privacy policy.
-    // Until a service is connected, nothing leaves the browser.
-    await new Promise((resolve) => setTimeout(resolve, 300));
+    const result = await submitEnquiry(initial, new FormData(form));
     setSending(false);
-    setSent(true);
-    form.reset();
+    setState(result);
+
+    if (result.status === "success") {
+      form.reset();
+    } else if (result.errors) {
+      // Move focus to the first field with an error.
+      const firstKey = Object.keys(result.errors)[0];
+      document.getElementById(firstKey)?.focus();
+    }
   }
 
-  const invalid = (key: FieldKey) => (errors[key] ? "field is-invalid" : "field");
+  const invalid = (key: keyof EnquiryErrors) => (errors[key] ? "field is-invalid" : "field");
 
   return (
     <form className="form" onSubmit={handleSubmit} noValidate>
+      {state.status === "error" && state.message && (
+        <p className="form-error" role="alert">
+          {state.message}
+        </p>
+      )}
+
+      {/* Honeypot: hidden from people, filled in only by bots. */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}>
+        <label htmlFor="company_website">Leave this empty</label>
+        <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
       <div className="form-row">
         <div className={invalid("name")}>
           <label htmlFor="name">Your name</label>
@@ -110,12 +104,10 @@ export default function QuoteForm() {
       </fieldset>
 
       <div className="field">
-        <label htmlFor="message">Anything else? <span className="muted">(optional)</span></label>
-        <textarea
-          id="message"
-          name="message"
-          placeholder="Current website, goals, jobs you want more of"
-        />
+        <label htmlFor="message">
+          Anything else? <span className="muted">(optional)</span>
+        </label>
+        <textarea id="message" name="message" placeholder="Current website, goals, jobs you want more of" />
       </div>
 
       <div className={invalid("consent")} style={{ display: "grid", gap: ".5rem" }}>
@@ -130,8 +122,8 @@ export default function QuoteForm() {
             style={{ width: 20, height: 20, minHeight: 20, marginTop: 3, flex: "0 0 auto" }}
           />
           <span>
-            I agree that GritGrow can contact me about this enquiry using the details
-            above. I can withdraw this at any time.
+            I agree that GritGrow can contact me about this enquiry using the details above. I can withdraw this at any
+            time.
           </span>
         </label>
         {errors.consent && <span className="error">{errors.consent}</span>}
@@ -153,9 +145,9 @@ export default function QuoteForm() {
         </button>
       </div>
 
-      {sent && (
+      {state.status === "success" && state.message && (
         <p className="form-success" role="status">
-          Thanks. We have your details and will be in touch within one working day.
+          {state.message}
         </p>
       )}
     </form>

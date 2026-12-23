@@ -192,6 +192,7 @@ section { padding-block: var(--space-section); }
 .field .error { color: #b00020; font-size: .85rem; }
 .field.is-invalid input, .field.is-invalid select, .field.is-invalid textarea { border-color: #b00020; }
 .form-row { display: grid; gap: 1.1rem; }
+.form-error { padding: 1rem 1.25rem; border-radius: var(--radius-card); background: #fde7ea; color: #7a0014; font-weight: 600; }
 .form-success { padding: 1.5rem; border-radius: var(--radius-card); background: var(--accent); font-weight: 700; }
 .choice { display: flex; flex-wrap: wrap; gap: .6rem; }
 .choice input { position: absolute; opacity: 0; pointer-events: none; }
