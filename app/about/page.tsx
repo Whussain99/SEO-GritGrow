@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "GritGrow is a marketing agency for tradespeople. Learn who we are and how we work.",
+};
+
+const values = [
+  { title: "Straight talk", body: "Clear prices, clear reporting and no jargon." },
+  { title: "Real results", body: "We measure enquiries and jobs, not vanity metrics." },
+  { title: "Quality over volume", body: "Fewer clients, looked after properly." },
+];
+
+export default function AboutPage() {
+  return (
+    <main id="main">
+      <section className="page-hero">
+        <div className="wrap">
+          <h1>Built by people who know the trade.</h1>
+        </div>
+      </section>
+
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap split">
+          <div>
+            <p className="lead" data-reveal>
+              GritGrow exists because good tradespeople deserve a marketing partner
+              who understands a job site, not just a dashboard.
+            </p>
+            <p data-reveal>
+              We combine web design, local search and paid advertising in one team,
+              so there is no hand-off between agencies and nothing gets lost.
+            </p>
+            <p data-reveal>
+              Every project starts with a conversation about your trade, your area
+              and the work you want more of. We only recommend what will pay back.
+            </p>
+          </div>
+          <div className="grid" data-stagger>
+            {values.map((v) => (
+              <article className="card" key={v.title}>
+                <span className="num">Values</span>
+                <h2>{v.title}</h2>
+                <p>{v.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="cta-band">
+        <div className="wrap">
+          <h2 data-reveal>Let&apos;s talk about your next job.</h2>
+          <Link className="btn btn--dark" href="/contact" data-reveal>
+            Get a free quote{" "}
+            <span className="arrow" aria-hidden="true">
+              &rarr;
+            </span>
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}
