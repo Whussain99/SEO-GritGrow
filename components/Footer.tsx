@@ -36,7 +36,9 @@ export default function Footer() {
           <span>
             &copy; {site.year} GritGrow. All rights reserved.
           </span>
-          <span>Privacy &middot; Terms</span>
+          <span>
+            <Link href="/privacy">Privacy policy</Link>
+          </span>
         </div>
       </div>
     </footer>

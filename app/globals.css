@@ -228,6 +228,12 @@ section { padding-block: var(--space-section); }
   .stats { grid-template-columns: repeat(4, 1fr); }
 }
 
+/* Legal pages (privacy policy) */
+.legal { max-width: 760px; margin-inline: var(--gutter); padding-inline: 0; }
+.legal h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-top: 2.25rem; }
+.legal ul { padding-left: 1.25rem; margin: 0 0 1em; }
+.legal li { margin-bottom: .4rem; }
+
 /* Reduced motion: drop movement, keep content visible */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
