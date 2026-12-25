@@ -42,9 +42,7 @@ export default function PrivacyPage() {
           </ul>
           <p>
             We do not use analytics cookies or tracking tools on this website, and
-            we do not collect information about your browsing. If spam protection
-            is enabled on the enquiry form, Cloudflare Turnstile may process a
-            challenge token to tell people from bots.
+            we do not collect information about your browsing.
           </p>
 
           <h2>3. Why we use it, and our legal basis</h2>
