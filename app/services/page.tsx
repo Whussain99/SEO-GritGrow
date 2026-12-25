@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Services",
   description:
     "Websites, local SEO, Google Ads and video for tradespeople. Fixed scopes, clear pricing, tracked enquiries.",
-};
+  path: "/services",
+});
 
 const services = [
   {
     title: "Websites",
-    body: "Fast, mobile-first sites built around the enquiry. Quote forms, tap-to-call, service pages for every job you do and proof that builds trust.",
+    body: "Fast, mobile-first sites built around the enquiry. Quote forms, service pages for every job you do and proof that builds trust.",
     tag: "From a fixed price",
   },
   {

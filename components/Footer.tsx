@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { navLinks, site } from "@/lib/site";
+import CopyrightYear from "@/components/CopyrightYear";
+import { navLinks } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -24,7 +25,10 @@ export default function Footer() {
           <div>
             <ul>
               <li>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <Link href="/contact">Request a quote</Link>
+              </li>
+              <li>
+                <Link href="/privacy">Privacy policy</Link>
               </li>
             </ul>
           </div>
@@ -34,7 +38,7 @@ export default function Footer() {
         </div>
         <div className="footer__small">
           <span>
-            &copy; {site.year} GritGrow. All rights reserved.
+            &copy; <CopyrightYear /> GritGrow. All rights reserved.
           </span>
           <span>
             <Link href="/privacy">Privacy policy</Link>

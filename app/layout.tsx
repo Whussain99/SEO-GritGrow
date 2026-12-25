@@ -4,7 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
-import { site } from "@/lib/site";
+import { getSiteUrl, site } from "@/lib/site";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -27,13 +27,29 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gritgrow.co.uk"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "GritGrow | Marketing for Tradesmen",
     template: "%s | GritGrow",
   },
   description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "GritGrow | Marketing for Tradesmen",
+    description: site.description,
+    url: siteUrl,
+    siteName: site.name,
+    locale: "en_GB",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "GritGrow | Marketing for Tradesmen",
+    description: site.description,
+  },
 };
 
 export const viewport: Viewport = {

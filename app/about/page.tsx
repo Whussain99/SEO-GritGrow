@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About",
   description:
     "GritGrow is a marketing agency for tradespeople. Learn who we are and how we work.",
-};
+  path: "/about",
+});
 
 const values = [
   { title: "Straight talk", body: "Clear prices, clear reporting and no jargon." },
@@ -42,7 +43,7 @@ export default function AboutPage() {
             {values.map((v) => (
               <article className="card" key={v.title}>
                 <span className="num">Values</span>
-                <h2>{v.title}</h2>
+                <h3>{v.title}</h3>
                 <p>{v.body}</p>
               </article>
             ))}

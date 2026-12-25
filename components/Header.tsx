@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navLinks } from "@/lib/site";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
 
-  // Lock scroll and close on Escape while the menu is open.
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => {
@@ -17,6 +19,15 @@ export default function Header() {
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useEffect(() => {
+    if (open) {
+      closeButtonRef.current?.focus();
+    } else if (wasOpen.current) {
+      menuButtonRef.current?.focus();
+    }
+    wasOpen.current = open;
   }, [open]);
 
   return (
@@ -41,6 +52,7 @@ export default function Header() {
             Get a quote
           </Link>
           <button
+            ref={menuButtonRef}
             className="menu-toggle"
             type="button"
             aria-expanded={open}
@@ -56,8 +68,10 @@ export default function Header() {
         className={`mobile-menu${open ? " is-open" : ""}`}
         id="mobile-menu"
         aria-hidden={!open}
+        inert={!open}
       >
         <button
+          ref={closeButtonRef}
           className="menu-toggle close"
           type="button"
           onClick={() => setOpen(false)}

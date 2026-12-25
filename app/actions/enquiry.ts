@@ -1,9 +1,16 @@
 "use server";
 
-import { site } from "@/lib/site";
+import {
+  allowEnquiry,
+  createFormToken,
+  getRequestIp,
+  turnstileConfigured,
+  verifyFormTiming,
+  verifyTurnstile,
+} from "@/lib/form-security";
 
 export type EnquiryErrors = Partial<
-  Record<"name" | "phone" | "email" | "trade" | "area" | "consent", string>
+  Record<"name" | "phone" | "email" | "trade" | "area" | "consent" | "form", string>
 >;
 
 export type EnquiryState = {
@@ -13,12 +20,31 @@ export type EnquiryState = {
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^[+0-9()\s.-]{7,30}$/;
 const TRADES = ["Electrician", "Plumber", "Roofer", "Builder", "Landscaper", "Other trade"];
 const SERVICES = ["Website", "Local SEO", "Paid ads", "Video"];
 
+const LIMITS = {
+  name: 100,
+  phone: 30,
+  email: 200,
+  trade: 60,
+  area: 120,
+  message: 2000,
+  token: 200,
+  turnstile: 4000,
+} as const;
+
 /** Single-line field: strip line breaks so nothing can inject extra email headers. */
 function line(value: FormDataEntryValue | null, max: number): string {
-  return String(value ?? "").replace(/[\r\n\t]+/g, " ").trim().slice(0, max);
+  return String(value ?? "")
+    .replace(/[\r\n\t]+/g, " ")
+    .trim()
+    .slice(0, max);
+}
+
+export async function issueFormToken(): Promise<string> {
+  return createFormToken();
 }
 
 export async function submitEnquiry(
@@ -31,12 +57,40 @@ export async function submitEnquiry(
     return { status: "success", message: "Thanks. We will be in touch." };
   }
 
-  const name = line(formData.get("name"), 100);
-  const phone = line(formData.get("phone"), 30);
-  const email = line(formData.get("email"), 200);
-  const trade = line(formData.get("trade"), 60);
-  const area = line(formData.get("area"), 120);
-  const message = String(formData.get("message") ?? "").trim().slice(0, 2000);
+  const ip = await getRequestIp();
+  if (!(await allowEnquiry(ip))) {
+    return {
+      status: "error",
+      message: "Please wait a few minutes before sending another enquiry.",
+    };
+  }
+
+  const formToken = line(formData.get("form_token"), LIMITS.token);
+  if (!verifyFormTiming(formToken)) {
+    return {
+      status: "error",
+      message: "Please wait a moment and try sending the form again.",
+    };
+  }
+
+  if (turnstileConfigured()) {
+    const turnstileToken = line(formData.get("cf-turnstile-response"), LIMITS.turnstile);
+    if (!(await verifyTurnstile(turnstileToken, ip))) {
+      return {
+        status: "error",
+        message: "Please complete the spam check and try again.",
+      };
+    }
+  }
+
+  const name = line(formData.get("name"), LIMITS.name);
+  const phone = line(formData.get("phone"), LIMITS.phone);
+  const email = line(formData.get("email"), LIMITS.email);
+  const trade = line(formData.get("trade"), LIMITS.trade);
+  const area = line(formData.get("area"), LIMITS.area);
+  const message = String(formData.get("message") ?? "")
+    .trim()
+    .slice(0, LIMITS.message);
   const services = formData
     .getAll("services")
     .map((v) => line(v, 40))
@@ -46,6 +100,7 @@ export async function submitEnquiry(
   const errors: EnquiryErrors = {};
   if (!name) errors.name = "Please enter your name.";
   if (!phone) errors.phone = "Please enter a phone number.";
+  else if (!PHONE_RE.test(phone)) errors.phone = "Please enter a valid phone number.";
   if (!EMAIL_RE.test(email)) errors.email = "Please enter a valid email address.";
   if (!TRADES.includes(trade)) errors.trade = "Please choose your trade.";
   if (!area) errors.area = "Please enter your area.";
@@ -56,14 +111,16 @@ export async function submitEnquiry(
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.ENQUIRY_FROM; // e.g. "GritGrow <enquiries@gritgrow.co.uk>"
-  const to = process.env.ENQUIRY_TO || site.email;
+  const from = process.env.ENQUIRY_FROM;
+  const to = process.env.ENQUIRY_TO;
 
-  if (!apiKey || !from) {
-    console.error("Enquiry form not configured: set RESEND_API_KEY and ENQUIRY_FROM.");
+  if (!apiKey || !from || !to) {
+    console.error(
+      "Enquiry form not configured: set RESEND_API_KEY, ENQUIRY_FROM and ENQUIRY_TO.",
+    );
     return {
       status: "error",
-      message: `The form is not available right now. Please email us at ${site.email}.`,
+      message: "The form is not available right now. Please try again later.",
     };
   }
 
@@ -101,7 +158,7 @@ export async function submitEnquiry(
       console.error("Resend rejected the enquiry email:", res.status, await res.text());
       return {
         status: "error",
-        message: `We could not send your enquiry. Please try again, or email us at ${site.email}.`,
+        message: "We could not send your enquiry. Please try again later.",
       };
     }
 
@@ -113,7 +170,7 @@ export async function submitEnquiry(
     console.error("Could not reach Resend:", err);
     return {
       status: "error",
-      message: `We could not send your enquiry. Please try again, or email us at ${site.email}.`,
+      message: "We could not send your enquiry. Please try again later.",
     };
   }
 }

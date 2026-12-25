@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import QuoteForm from "@/components/QuoteForm";
-import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Get a quote",
   description:
     "Request a free quote from GritGrow. Tell us your trade and area and we will come back within a day.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
   return (
     <main id="main">
       <section className="page-hero">
@@ -20,20 +22,16 @@ export default function ContactPage() {
 
       <section style={{ paddingTop: 0 }}>
         <div className="wrap split">
-          <QuoteForm />
+          <QuoteForm turnstileSiteKey={turnstileSiteKey} />
 
           <aside className="grid" style={{ alignContent: "start" }}>
             <article className="card">
-              <span className="num">Email</span>
-              <h2>
-                <a
-                  href={`mailto:${site.email}`}
-                  style={{ textDecoration: "none", fontSize: "1.25rem" }}
-                >
-                  {site.email}
-                </a>
-              </h2>
-              <p>We reply within one working day.</p>
+              <span className="num">Quote form</span>
+              <h2>Send an enquiry</h2>
+              <p>
+                Use the form on this page. We reply within one working day with a
+                clear next step.
+              </p>
             </article>
           </aside>
         </div>

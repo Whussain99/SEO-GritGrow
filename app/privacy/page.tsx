@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy policy",
   description:
     "How GritGrow collects, uses, stores and protects your personal information, and your rights under UK GDPR.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <section className="page-hero">
         <div className="wrap">
           <h1>Privacy policy.</h1>
-          <p className="lead">Last updated: 23 December 2026</p>
+          <p className="lead">Last updated: 25 December 2026</p>
         </div>
       </section>
 
@@ -23,14 +23,12 @@ export default function PrivacyPage() {
           <p>
             GritGrow (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a marketing agency for
             tradespeople, based in the United Kingdom. We are the controller of the
-            personal information described on this page. Our contact details are:
-          </p>
-          <p>
-            [Registered business name and legal status] <br />
-            [Registered or trading address] <br />
-            Email: {site.email} <br />
-            [Company number, if registered] <br />
-            [ICO registration number, once registered]
+            personal information described on this page. For privacy questions or
+            requests, email{" "}
+            <a className="text-link" href="mailto:mohammed.hussain@gritgrow.co.uk">
+              mohammed.hussain@gritgrow.co.uk
+            </a>
+            .
           </p>
 
           <h2>2. What information we collect</h2>
@@ -43,8 +41,10 @@ export default function PrivacyPage() {
             <li>Anything you write in the message box</li>
           </ul>
           <p>
-            We do not use cookies or tracking tools on this website, and we do not
-            collect information about your browsing.
+            We do not use analytics cookies or tracking tools on this website, and
+            we do not collect information about your browsing. If spam protection
+            is enabled on the enquiry form, Cloudflare Turnstile may process a
+            challenge token to tell people from bots.
           </p>
 
           <h2>3. Why we use it, and our legal basis</h2>
@@ -73,23 +73,24 @@ export default function PrivacyPage() {
           </p>
           <ul>
             <li>
-              <strong>Hosting:</strong> Vercel, Inc., which hosts this website. Vercel
-              may process data in the United States under appropriate safeguards.
+              <strong>Hosting:</strong> Netlify, Inc., which hosts this website.
+              Netlify may process data in the United States under appropriate
+              safeguards.
             </li>
             <li>
               <strong>Email delivery:</strong> Resend, Inc., which sends each enquiry
-              from our website to our inbox. Resend keeps a copy of these emails for
-              [number] days.
+              from our website to our inbox.
             </li>
           </ul>
           <p>We do not share your information with anyone else for their own purposes.</p>
 
           <h2>5. How long we keep it</h2>
           <p>
-            If your enquiry does not lead to work, we delete your details [12 months]
-            after our last contact with you. If you become a client, we keep your
-            details for the length of the working relationship and for [6 years] after
-            it ends, so we can meet our legal and accounting obligations.
+            We keep enquiry details only for as long as needed to reply to you and,
+            if you become a client, for the length of the working relationship and
+            any period required for legal and accounting obligations. If your
+            enquiry does not lead to work, we delete the details when they are no
+            longer needed.
           </p>
 
           <h2>6. How we keep it safe</h2>
@@ -110,8 +111,12 @@ export default function PrivacyPage() {
             <li>withdraw your consent at any time, without affecting anything done before</li>
           </ul>
           <p>
-            To use any of these rights, email {site.email}. We will reply within one
-            month. We may need to check your identity first.
+            To use any of these rights, email{" "}
+            <a className="text-link" href="mailto:mohammed.hussain@gritgrow.co.uk">
+              mohammed.hussain@gritgrow.co.uk
+            </a>
+            . We will reply within one month. We may need to check your identity
+            first.
           </p>
 
           <h2>8. Complaints</h2>

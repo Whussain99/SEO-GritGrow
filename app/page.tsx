@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { pageMetadata, site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: { absolute: "GritGrow | Marketing for Tradesmen" },
+export const metadata = pageMetadata({
+  title: "GritGrow | Marketing for Tradesmen",
   description: site.description,
-};
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   return (
@@ -65,8 +66,8 @@ export default function HomePage() {
               <span className="num">01</span>
               <h3>Websites that convert</h3>
               <p>
-                Fast, mobile-first sites with clear quote buttons and tap-to-call
-                on every page.
+                Fast, mobile-first sites with a clear quote form on every page,
+                so visitors can enquire without hunting for a contact route.
               </p>
             </article>
             <article className="card">
@@ -99,32 +100,26 @@ export default function HomePage() {
           <div>
             <h2 data-reveal>Straight talk. Real results.</h2>
             <p className="lead" data-reveal>
-              No jargon, no 12-month contracts to hide behind. You get a clear
-              plan, honest reporting and a team that answers the phone.
+              No jargon and no 12-month contracts to hide behind. You get a clear
+              plan, honest reporting and a reply through the quote form.
             </p>
           </div>
           <div className="stats" data-stagger>
             <div className="stat">
-              <div className="stat__n">
-                00<span>+</span>
-              </div>
-              <div className="stat__l">Trades clients [replace]</div>
+              <div className="stat__n">Plan</div>
+              <div className="stat__l">Fixed-scope proposals before any work starts</div>
             </div>
             <div className="stat">
-              <div className="stat__n">
-                00<span>%</span>
-              </div>
-              <div className="stat__l">Average lift in enquiries [replace]</div>
+              <div className="stat__n">Track</div>
+              <div className="stat__l">Enquiries measured, not vanity clicks</div>
             </div>
             <div className="stat">
-              <div className="stat__n">00</div>
-              <div className="stat__l">Websites launched [replace]</div>
+              <div className="stat__n">Reply</div>
+              <div className="stat__l">We come back within one working day</div>
             </div>
             <div className="stat">
-              <div className="stat__n">
-                24<span>h</span>
-              </div>
-              <div className="stat__l">Typical response time</div>
+              <div className="stat__n">Stay</div>
+              <div className="stat__l">No long lock-in to hide behind</div>
             </div>
           </div>
         </div>

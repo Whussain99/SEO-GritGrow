@@ -1,52 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GritGrow website
 
-## Getting Started
+Marketing site for GritGrow, a marketing agency for tradespeople. Built with Next.js App Router, React and TypeScript.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 App Router
+- React 19
+- TypeScript
+- GSAP for scroll motion
+- Resend for quote-form email delivery
+
+## Local development
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Useful scripts:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## Enquiry form setup
-
-The quote form sends each enquiry by email through [Resend](https://resend.com). Set these environment variables, locally in `.env.local` and in Vercel under **Settings → Environment Variables**:
-
-```
-RESEND_API_KEY=re_xxxxxxxx
-ENQUIRY_FROM=GritGrow <enquiries@gritgrow.co.uk>
-ENQUIRY_TO=mohammed.hussain@gritgrow.co.uk
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+npm start
 ```
 
-- `RESEND_API_KEY`: created in the Resend dashboard. Keep it secret and never commit it.
-- `ENQUIRY_FROM`: must use a domain you have verified in Resend.
-- `ENQUIRY_TO`: where enquiries are delivered. Defaults to the address in `lib/site.ts` if not set.
+## Environment variables
 
-`.env.local` is ignored by Git, so your key stays off GitHub.
+Copy `.env.example` to `.env.local` for local work, and set the same names on the Netlify site.
+
+Required for the quote form to send mail:
+
+- `RESEND_API_KEY`: Resend API key. Keep this secret.
+- `ENQUIRY_FROM`: sender address on a domain verified in Resend, for example `GritGrow <enquiries@your-domain>`.
+- `ENQUIRY_TO`: inbox that should receive enquiries.
+
+Recommended:
+
+- `NEXT_PUBLIC_SITE_URL`: public site URL used for canonical links, Open Graph tags, `robots.txt` and the sitemap. Defaults to `https://gritgrow.co.uk`.
+- `ENQUIRY_FORM_SECRET`: secret used to sign the form timing token.
+
+Optional:
+
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`: enable Cloudflare Turnstile. If either is unset, the form still works with the other checks.
+- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`: shared rate limiting. If unset, the form uses an in-memory sliding window.
+
+## Quote form protection
+
+The enquiry form keeps a honeypot field and adds:
+
+- Per-IP rate limiting, using Netlify or forwarded IP headers
+- A signed minimum fill-time check
+- Optional Cloudflare Turnstile verification
+- Length limits and validation on every field
+
+If Resend or the enquiry inbox variables are missing, the form shows a generic error and does not expose an email address.
+
+## Netlify deployment
+
+This repository is set up to deploy to Netlify through Netlify's own GitHub integration. No GitHub Actions workflow or GitHub repository secrets are required.
+
+1. In Netlify, create a site and connect it to this GitHub repository.
+2. Leave the build command as `npm run build` and the publish directory as `.next`. `netlify.toml` already includes `@netlify/plugin-nextjs` and Node 22.
+3. Add the environment variables above in Netlify under **Site configuration → Environment variables**.
+4. Deploy. Netlify will build production from `main` and can create deploy previews for pull requests.
