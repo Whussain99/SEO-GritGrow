@@ -93,6 +93,9 @@ section { padding-block: var(--space-section); }
 .hero__copy h1 .line > span { display: inline-block; }
 .hero__art { position: relative; aspect-ratio: 1 / 1; border-radius: 28px; background: var(--accent); overflow: hidden; display: grid; place-items: center; }
 .hero__art .badge { position: absolute; font-family: var(--font-display); font-weight: 900; text-transform: uppercase; background: var(--ink); color: var(--accent); padding: .75rem 1.2rem; border-radius: var(--radius-pill); font-size: .85rem; letter-spacing: .02em; }
+.hero__art .badge { --r: 0deg; z-index: 1; text-decoration: none; transform: rotate(var(--r)); transition: transform .4s var(--ease-out), background .3s, color .3s; }
+.hero__art .badge:hover, .hero__art .badge:focus-visible { transform: rotate(0deg) scale(1.08); background: var(--paper); color: var(--ink); }
+@media (max-width: 599px) { .hero__art .badge { font-size: .7rem; padding: .55rem .9rem; } }
 .hero__art .big { font-family: var(--font-display); font-weight: 900; font-size: clamp(4.5rem, 18vw, 12rem); line-height: .85; letter-spacing: -0.06em; color: var(--ink); text-align: center; }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 2rem; }
 .text-link { font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }

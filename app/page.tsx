@@ -8,6 +8,14 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
+// Badges on the yellow GG panel. Each one links to the services page.
+const heroBadges = [
+  { label: "Google ranking", pos: { top: "8%", left: "7%" }, rotate: "-6deg" },
+  { label: "Meta Ads", pos: { top: "21%", right: "6%" }, rotate: "4deg" },
+  { label: "Website SEO", pos: { bottom: "21%", left: "6%" }, rotate: "-3deg" },
+  { label: "More calls", pos: { bottom: "8%", right: "7%" }, rotate: "5deg" },
+];
+
 export default function HomePage() {
   return (
     <main id="main">
@@ -40,21 +48,21 @@ export default function HomePage() {
             </div>
             <p className="hero__scroll">Scroll to explore</p>
           </div>
-          <div className="hero__art" data-parallax aria-hidden="true">
-            <span
-              className="badge"
-              style={{ top: "12%", left: "8%", transform: "rotate(-6deg)" }}
-            >
-              Google ranking
+          <nav className="hero__art" data-parallax aria-label="Our services">
+            {heroBadges.map((b) => (
+              <Link
+                key={b.label}
+                className="badge"
+                href="/services"
+                style={{ ...b.pos, ["--r" as string]: b.rotate } as React.CSSProperties}
+              >
+                {b.label}
+              </Link>
+            ))}
+            <span className="big" aria-hidden="true">
+              GG
             </span>
-            <span
-              className="badge"
-              style={{ bottom: "14%", right: "8%", transform: "rotate(5deg)" }}
-            >
-              More calls
-            </span>
-            <span className="big">GG</span>
-          </div>
+          </nav>
         </div>
       </section>
 
