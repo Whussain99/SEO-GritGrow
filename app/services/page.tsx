@@ -24,8 +24,9 @@ const services = [
     title: "Meta Ads",
     body: "Facebook and Instagram ads aimed at people in your area who are ready to book. We create two new ads for you every month, and every enquiry is tracked so you know what each pound returns.",
     tag: "2 ads a month + ad spend",
+    more: { href: "/meta-ads-agencies-for-tradespeople", label: "Compare Meta Ads providers and prices" },
   },
-];
+] as { title: string; body: string; tag: string; more?: { href: string; label: string } }[];
 
 const steps = [
   {
@@ -78,6 +79,13 @@ export default function ServicesPage() {
               <span className="num">0{i + 1}</span>
               <h2>{s.title}</h2>
               <p>{s.body}</p>
+              {s.more && (
+                <p>
+                  <Link className="text-link" href={s.more.href}>
+                    {s.more.label}
+                  </Link>
+                </p>
+              )}
               <Link
                 className="tag tag--link"
                 href={quoteHref}

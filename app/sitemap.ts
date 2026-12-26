@@ -3,7 +3,14 @@ import { getSiteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
-  const routes = ["", "/services", "/about", "/contact", "/privacy"];
+  const routes = [
+    "",
+    "/services",
+    "/meta-ads-agencies-for-tradespeople",
+    "/about",
+    "/contact",
+    "/privacy",
+  ];
 
   return routes.map((path) => ({
     url: `${siteUrl}${path || "/"}`,
