@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Privacy policy",
+  title: "Privacy Policy",
   description:
     "How GritGrow collects, uses, stores and protects your personal information, and your rights under UK GDPR.",
   path: "/privacy",

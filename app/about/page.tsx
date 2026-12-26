@@ -2,10 +2,11 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "About",
+  title: "About GritGrow | Marketing Built for Tradespeople",
   description:
-    "GritGrow is a marketing agency for tradespeople. Learn who we are and how we work.",
+    "Meet GritGrow, a UK marketing agency for tradespeople. Straight talk, clear prices and reporting on real enquiries and jobs, not vanity metrics.",
   path: "/about",
+  absoluteTitle: true,
 });
 
 const values = [

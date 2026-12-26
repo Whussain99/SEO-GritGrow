@@ -4,7 +4,12 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
-import { getSiteUrl, site } from "@/lib/site";
+import {
+  getSiteUrl,
+  jsonLdScript,
+  organizationJsonLd,
+  site,
+} from "@/lib/site";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -32,13 +37,13 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "GritGrow | Marketing for Tradesmen",
+    default: site.title,
     template: "%s | GritGrow",
   },
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "GritGrow | Marketing for Tradesmen",
+    title: site.title,
     description: site.description,
     url: siteUrl,
     siteName: site.name,
@@ -47,7 +52,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "GritGrow | Marketing for Tradesmen",
+    title: site.title,
     description: site.description,
   },
 };
@@ -68,6 +73,10 @@ export default function RootLayout({
       className={`${archivo.variable} ${hanken.variable} ${jetbrains.variable}`}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd()) }}
+        />
         <a className="skip" href="#main">
           Skip to content
         </a>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pageMetadata, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "GritGrow | Marketing for Tradesmen",
+  title: site.title,
   description: site.description,
   path: "/",
   absoluteTitle: true,
