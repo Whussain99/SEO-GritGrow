@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Websites, Local SEO & Google Ads for Trades",
+  title: "Websites, Local SEO & Meta Ads for Trades",
   description:
     "Websites, local SEO, Google Business Profile, Meta Ads and video for plumbers, electricians, roofers and other trades. Fixed scopes and clear pricing.",
   path: "/services",
