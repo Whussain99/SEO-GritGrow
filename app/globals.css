@@ -120,7 +120,7 @@ section { padding-block: var(--space-section); }
 .card .tag--link { text-decoration: none; color: var(--ink); transition: background .35s, transform .35s var(--ease-out); }
 .card .tag--link:hover { background: var(--accent-deep); transform: translateX(3px); }
 .card .tag--link span { display: inline-block; margin-left: .15rem; }
-#quote { scroll-margin-top: 88px; }
+#quote, #packages, #faq-title { scroll-margin-top: 88px; }
 .dark .card { background: #151515; border-color: rgba(255,255,255,.12); }
 .dark .card p { color: #cfcfcf; }
 .dark .card .num { color: #9a9a9a; }

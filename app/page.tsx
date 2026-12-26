@@ -1,5 +1,9 @@
 import Link from "next/link";
 import { pageMetadata, quoteHref, site } from "@/lib/site";
+import { faqGroups } from "@/lib/faqs";
+import CompareTable, { PRICES_CHECKED } from "@/components/CompareTable";
+import FaqList from "@/components/FaqList";
+import Packages from "@/components/Packages";
 
 export const metadata = pageMetadata({
   title: site.title,
@@ -15,6 +19,9 @@ const heroBadges = [
   { label: "Website SEO", pos: { bottom: "21%", left: "6%" }, rotate: "-3deg" },
   { label: "More calls", pos: { bottom: "8%", right: "7%" }, rotate: "5deg" },
 ];
+
+// One question per trade here; the Meta Ads page has the full list.
+const homeFaqs = faqGroups.map((g) => ({ ...g, items: g.items.slice(0, 1) }));
 
 export default function HomePage() {
   return (
@@ -88,7 +95,7 @@ export default function HomePage() {
             </article>
             <article className="card">
               <span className="num">03</span>
-              <h3>Ads that pay back</h3>
+              <h3>Meta Ads</h3>
               <p>
                 Targeted Facebook and Instagram ads, two new ones every month,
                 tracked to enquiries, not vanity clicks.
@@ -98,6 +105,31 @@ export default function HomePage() {
           <p style={{ marginTop: "2rem" }}>
             <Link className="text-link" href="/services">
               All services
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <Packages />
+
+      <section aria-labelledby="compare-title">
+        <div className="wrap">
+          <h2 id="compare-title" data-reveal>
+            GritGrow compared with Checkatrade.
+          </h2>
+          <p className="lead" data-reveal>
+            A directory puts you in a list next to your competitors. Your own
+            Facebook and Instagram ads put only your business in front of
+            homeowners in the areas you choose.
+          </p>
+          <CompareTable />
+          <p className="muted compare__checked">
+            Checkatrade prices taken from Checkatrade&apos;s own website on{" "}
+            {PRICES_CHECKED}.
+          </p>
+          <p style={{ marginTop: "1.5rem" }}>
+            <Link className="text-link" href="/meta-ads-for-tradespeople">
+              Why tailored advertising works harder
             </Link>
           </p>
         </div>
@@ -162,6 +194,20 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-title" style={{ paddingTop: 0 }}>
+        <div className="wrap faqs">
+          <h2 id="faq-title" data-reveal>
+            Questions we hear often.
+          </h2>
+          <FaqList groups={homeFaqs} />
+          <p style={{ marginTop: "2rem" }}>
+            <Link className="text-link" href="/meta-ads-for-tradespeople#faq-title">
+              See all questions and answers
+            </Link>
+          </p>
         </div>
       </section>
 

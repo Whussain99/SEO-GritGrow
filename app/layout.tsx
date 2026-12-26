@@ -70,6 +70,8 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
+      // Next.js turns smooth scrolling off while changing page, so pages open at the top.
+      data-scroll-behavior="smooth"
       className={`${archivo.variable} ${hanken.variable} ${jetbrains.variable}`}
     >
       <body>

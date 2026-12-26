@@ -45,7 +45,7 @@ export function jsonLdScript(data: unknown): string {
 
 export const navLinks = [
   { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About us" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

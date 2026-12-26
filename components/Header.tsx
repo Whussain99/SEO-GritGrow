@@ -12,6 +12,17 @@ export default function Header() {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
 
+  // Next.js leaves the scroll position alone when the link is for the current
+  // page, so go back to the top ourselves.
+  const toTop = (href: string) => {
+    if (pathname === href) window.scrollTo({ top: 0 });
+  };
+  const menuClick = (href: string) => {
+    document.body.style.overflow = "";
+    setOpen(false);
+    toTop(href);
+  };
+
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => {
@@ -34,7 +45,7 @@ export default function Header() {
     <>
       <header className="topbar">
         <div className="topbar__inner">
-          <Link className="logo" href="/" aria-label="GritGrow home">
+          <Link className="logo" href="/" aria-label="GritGrow home" onClick={() => toTop("/")}>
             Grit<span>Grow</span>
           </Link>
           <nav className="nav" aria-label="Primary">
@@ -43,6 +54,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
+                onClick={() => toTop(link.href)}
               >
                 {link.label}
               </Link>
@@ -78,11 +90,11 @@ export default function Header() {
         >
           Close
         </button>
-        <Link href="/" onClick={() => setOpen(false)}>
+        <Link href="/" onClick={() => menuClick("/")}>
           Home
         </Link>
         {navLinks.map((link) => (
-          <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
+          <Link key={link.href} href={link.href} onClick={() => menuClick(link.href)}>
             {link.label}
           </Link>
         ))}
