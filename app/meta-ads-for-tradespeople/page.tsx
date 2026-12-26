@@ -16,7 +16,7 @@ type Row = {
   href: string;
   fit: string;
   focus: string;
-  price: string;
+  price: React.ReactNode;
   confirm: string;
 };
 
@@ -27,7 +27,14 @@ const rows: Row[] = [
     href: "/services#packages",
     fit: "Trades wanting Facebook and Instagram leads, with a website and local SEO available in the same package",
     focus: "Two new Facebook and Instagram ads every month, a dedicated enquiry form and a monthly report",
-    price: "£350/month + £200 setup. With a five-page website and website care: £449/month + £600 website + £200 setup",
+    price: (
+      <>
+        Three monthly packages to choose from, starting at £350/month.{" "}
+        <Link className="text-link" href={quoteHref}>
+          Get a quote
+        </Link>
+      </>
+    ),
     confirm: "Agree your monthly ad budget and target areas on the call",
   },
   {
