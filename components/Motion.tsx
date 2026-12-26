@@ -66,14 +66,14 @@ export default function Motion() {
             ease: "none",
             scrollTrigger: {
               trigger: section,
-              start: "top 70%",
-              end: "bottom 80%",
+              start: "top 80%",
+              end: "bottom 45%",
               scrub: 0.6,
             },
           },
         );
         // Zoom the photos, not their clipped layers, so the divider stays aligned.
-        const layers = section.querySelectorAll(".exp__layer img");
+        const layers = section.querySelectorAll("img");
         gsap.fromTo(
           layers,
           { scale: 1.12 },

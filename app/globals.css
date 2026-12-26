@@ -232,22 +232,27 @@ section { padding-block: var(--space-section); }
   .stats { grid-template-columns: repeat(4, 1fr); }
 }
 
-/* About: experience over a before/after backdrop.
+/* About: before/after showcase.
    --wipe is how much of the "before" photo still shows; Motion scrubs it from 100% to 0%. */
-.exp { --wipe: 50%; position: relative; overflow: hidden; color: var(--paper); background: var(--ink); isolation: isolate; }
-.exp__bg { position: absolute; inset: 0; z-index: -1; }
-.exp__layer { position: absolute; inset: 0; }
-.exp__layer img { object-fit: cover; }
-.exp__layer--after { clip-path: inset(0 0 0 var(--wipe)); }
-.exp__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,11,.72) 0%, rgba(11,11,11,.45) 45%, rgba(11,11,11,.8) 100%); }
-.exp__divider { position: absolute; top: 0; bottom: 0; left: var(--wipe); width: 3px; margin-left: -1.5px; background: var(--accent); z-index: 1; box-shadow: 0 0 24px rgba(255,216,77,.6); }
-.exp__label { position: absolute; top: 1.25rem; z-index: 2; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; padding: .4rem .8rem; border-radius: var(--radius-pill); }
-.exp__label--before { left: var(--gutter); background: rgba(11,11,11,.8); color: var(--paper); }
-.exp__label--after { right: var(--gutter); background: var(--accent); color: var(--ink); }
-.exp__content { position: relative; padding-top: 2.5rem; }
-.exp .lead { color: #e6e6e6; }
+.showcase { padding-top: 0; }
+.showcase__kicker { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+.showcase h2 { max-width: 18ch; }
+.showcase h2 span { display: block; color: var(--accent-deep); }
+.showcase__frame { --wipe: 50%; position: relative; margin: clamp(2rem, 4vw, 3.5rem) 0 0; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: var(--ink); box-shadow: 0 40px 80px -40px rgba(0,0,0,.45); }
+.showcase__layer { position: absolute; inset: 0; }
+.showcase__layer img { object-fit: cover; }
+.showcase__layer--after { clip-path: inset(0 0 0 var(--wipe)); }
+.showcase__divider { position: absolute; top: 0; bottom: 0; left: var(--wipe); width: 4px; margin-left: -2px; background: var(--accent); z-index: 2; box-shadow: 0 0 28px rgba(255,216,77,.7); }
+.showcase__handle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--ink); font-weight: 900; font-size: 1.3rem; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.showcase__label { position: absolute; top: clamp(.75rem, 2vw, 1.5rem); z-index: 3; font-family: var(--font-display); font-weight: 900; font-size: clamp(.85rem, 1.6vw, 1.15rem); letter-spacing: .04em; text-transform: uppercase; padding: .5rem 1rem; border-radius: var(--radius-pill); }
+.showcase__label--before { left: clamp(.75rem, 2vw, 1.5rem); background: var(--ink); color: var(--paper); }
+.showcase__label--after { right: clamp(.75rem, 2vw, 1.5rem); background: var(--accent); color: var(--ink); }
+.showcase__caption { position: absolute; left: 50%; bottom: clamp(.75rem, 2vw, 1.5rem); transform: translateX(-50%); z-index: 3; background: rgba(11,11,11,.78); color: var(--paper); font-size: .85rem; padding: .45rem .9rem; border-radius: var(--radius-pill); white-space: nowrap; }
+@media (max-width: 719px) { .showcase__frame { aspect-ratio: 4 / 5; border-radius: 20px; } .showcase__handle { width: 40px; height: 40px; font-size: 1rem; } }
+
+/* About: experience boxes */
 .exp__grid { display: grid; gap: 1rem; margin-top: 2.5rem; }
-.exp__box { background: rgba(11,11,11,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius-card); padding: clamp(1.25rem, 2.5vw, 1.85rem); transition: transform .5s var(--ease-out), border-color .5s; }
+.exp__box { background: #151515; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius-card); padding: clamp(1.25rem, 2.5vw, 1.85rem); transition: transform .5s var(--ease-out), border-color .5s; }
 .exp__box:hover { transform: translateY(-6px); border-color: var(--accent); }
 .exp__box .num { font-family: var(--font-mono); font-size: .8rem; color: var(--accent); }
 .exp__box h3 { margin-top: .5rem; }

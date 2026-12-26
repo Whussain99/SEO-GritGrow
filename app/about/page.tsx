@@ -80,19 +80,55 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="exp" aria-labelledby="exp-title" data-wipe>
-        <div className="exp__bg" aria-hidden="true">
-          <div className="exp__layer">
-            <Image src={beforeImg} alt="" fill sizes="100vw" placeholder="blur" />
-          </div>
-          <div className="exp__layer exp__layer--after">
-            <Image src={afterImg} alt="" fill sizes="100vw" placeholder="blur" />
-          </div>
-          <span className="exp__divider" />
-          <span className="exp__label exp__label--before">Before</span>
-          <span className="exp__label exp__label--after">After</span>
+      <section className="showcase" aria-labelledby="showcase-title">
+        <div className="wrap">
+          <p className="showcase__kicker" data-reveal>
+            Before and after
+          </p>
+          <h2 id="showcase-title" data-reveal>
+            Your work deserves to be shown off. <span>But first, you need the client.</span>
+          </h2>
+          <p className="lead" data-reveal>
+            You turn a gutted room into a finished home. We make sure the right
+            people see it, so your next job is already booked.
+          </p>
+          <figure className="showcase__frame" data-wipe>
+            <div className="showcase__layer">
+              <Image
+                src={beforeImg}
+                alt="A room stripped back mid-renovation, with rubble and props"
+                fill
+                sizes="(min-width: 1360px) 1300px, 100vw"
+                placeholder="blur"
+              />
+            </div>
+            <div className="showcase__layer showcase__layer--after">
+              <Image
+                src={afterImg}
+                alt="The finished room: a bright living space with a leather sofa and plants"
+                fill
+                sizes="(min-width: 1360px) 1300px, 100vw"
+                placeholder="blur"
+              />
+            </div>
+            <span className="showcase__divider" aria-hidden="true">
+              <span className="showcase__handle">&harr;</span>
+            </span>
+            <span className="showcase__label showcase__label--before" aria-hidden="true">
+              Before
+            </span>
+            <span className="showcase__label showcase__label--after" aria-hidden="true">
+              After
+            </span>
+            <figcaption className="showcase__caption">
+              Keep scrolling to see the job finished.
+            </figcaption>
+          </figure>
         </div>
-        <div className="wrap exp__content">
+      </section>
+
+      <section className="exp dark" aria-labelledby="exp-title">
+        <div className="wrap">
           <h2 id="exp-title" data-reveal>
             Software skills. Site experience.
           </h2>
