@@ -9,6 +9,7 @@ export const site = {
 } as const;
 
 export const socialLinks = [
+  { href: "https://www.facebook.com/profile.php?id=61597761037497", label: "Facebook" },
   { href: "https://www.instagram.com/gritgrow1/", label: "Instagram" },
 ] as const;
 
