@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { pageMetadata, site } from "@/lib/site";
+import { pageMetadata, quoteHref, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: site.title,
@@ -28,7 +28,7 @@ export default function HomePage() {
               trade that gets its hands dirty.
             </p>
             <div className="hero__ctas" data-reveal>
-              <Link className="btn" href="/contact">
+              <Link className="btn" href={quoteHref}>
                 Get a free quote{" "}
                 <span className="arrow" aria-hidden="true">
                   &rarr;
@@ -82,8 +82,8 @@ export default function HomePage() {
               <span className="num">03</span>
               <h3>Ads that pay back</h3>
               <p>
-                Targeted Google and social campaigns, tracked to enquiries, not
-                vanity clicks.
+                Targeted Facebook and Instagram ads, two new ones every month,
+                tracked to enquiries, not vanity clicks.
               </p>
             </article>
           </div>
@@ -164,7 +164,7 @@ export default function HomePage() {
             Tell us about your trade and area. We will come back with a plan
             within a day.
           </p>
-          <Link className="btn btn--dark" href="/contact" data-reveal>
+          <Link className="btn btn--dark" href={quoteHref} data-reveal>
             Get a free quote{" "}
             <span className="arrow" aria-hidden="true">
               &rarr;

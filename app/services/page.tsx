@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, quoteHref } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Websites, Local SEO & Meta Ads for Trades",
   description:
-    "Websites, local SEO, Google Business Profile, Meta Ads and video for plumbers, electricians, roofers and other trades. Fixed scopes and clear pricing.",
+    "Websites, local SEO, Google Business Profile and Meta Ads for plumbers, electricians, roofers and other trades. Fixed scopes and clear pricing.",
   path: "/services",
 });
 
@@ -20,14 +20,9 @@ const services = [
     tag: "Monthly",
   },
   {
-    title: "Paid ads",
-    body: "Google Search and social campaigns aimed at people ready to book. Every enquiry is tracked so you know what each pound returns.",
-    tag: "Monthly + ad spend",
-  },
-  {
-    title: "Video and social",
-    body: "Short-form job videos, before and afters and reviews shot on site. Simple, honest content that makes you look as good as your work.",
-    tag: "Per package",
+    title: "Meta Ads",
+    body: "Facebook and Instagram ads aimed at people in your area who are ready to book. We create two new ads for you every month, and every enquiry is tracked so you know what each pound returns.",
+    tag: "2 ads a month + ad spend",
   },
 ];
 
@@ -67,7 +62,7 @@ export default function ServicesPage() {
     <main id="main">
       <section className="page-hero">
         <div className="wrap">
-          <h1>Four ways to fill your diary.</h1>
+          <h1>Three ways to fill your diary.</h1>
           <p className="lead">
             Pick one service or combine them. Every project starts with a fixed
             scope and a clear price.
@@ -76,13 +71,20 @@ export default function ServicesPage() {
       </section>
 
       <section style={{ paddingTop: 0 }}>
-        <div className="wrap grid grid--2" data-stagger>
+        <div className="wrap grid grid--3" data-stagger>
           {services.map((s, i) => (
             <article className="card" key={s.title}>
               <span className="num">0{i + 1}</span>
               <h2>{s.title}</h2>
               <p>{s.body}</p>
-              <span className="tag">{s.tag}</span>
+              <Link
+                className="tag tag--link"
+                href={quoteHref}
+                aria-label={`${s.tag}: get a quote for ${s.title}`}
+              >
+                {s.tag}{" "}
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
             </article>
           ))}
         </div>
@@ -121,7 +123,7 @@ export default function ServicesPage() {
             ))}
           </div>
           <p className="how__cta">
-            <Link className="btn btn--dark" href="/contact">
+            <Link className="btn btn--dark" href={quoteHref}>
               Book your free call{" "}
               <span className="arrow" aria-hidden="true">
                 &rarr;
@@ -150,13 +152,19 @@ export default function ServicesPage() {
             <div className="step">
               <div>
                 <h3>Grow</h3>
-                <p>Website, local SEO and a monthly review with honest reporting.</p>
+                <p>
+                  Website, local SEO, website security and a monthly review with
+                  honest reporting.
+                </p>
               </div>
             </div>
             <div className="step">
               <div>
                 <h3>Dominate</h3>
-                <p>Everything above, plus ads, video and a dedicated account lead.</p>
+                <p>
+                  Everything in Grow, plus Meta Ads with two new ads a month and a
+                  dedicated account lead.
+                </p>
               </div>
             </div>
           </div>
@@ -170,7 +178,7 @@ export default function ServicesPage() {
             Tell us what you do and where. We will recommend the smallest plan
             that works.
           </p>
-          <Link className="btn btn--dark" href="/contact" data-reveal>
+          <Link className="btn btn--dark" href={quoteHref} data-reveal>
             Get a free quote{" "}
             <span className="arrow" aria-hidden="true">
               &rarr;

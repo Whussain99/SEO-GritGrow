@@ -22,7 +22,7 @@ export type EnquiryState = {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[+0-9()\s.-]{7,30}$/;
 const TRADES = ["Electrician", "Plumber", "Roofer", "Builder", "Landscaper", "Other trade"];
-const SERVICES = ["Website", "Local SEO", "Paid ads", "Video"];
+const SERVICES = ["Website", "Local SEO", "Meta ads"];
 
 const LIMITS = {
   name: 100,

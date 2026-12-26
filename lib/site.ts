@@ -4,9 +4,12 @@ export const site = {
   name: "GritGrow",
   title: "Marketing Agency for Tradespeople in the UK | GritGrow",
   description:
-    "GritGrow helps UK tradespeople win more jobs with websites, local SEO, Meta Ads and video. Fixed prices, no jargon and enquiries you can track.",
+    "GritGrow helps UK tradespeople win more jobs with websites, local SEO and Meta Ads. Fixed prices, no jargon and enquiries you can track.",
   defaultUrl: "https://gritgrow.co.uk",
 } as const;
+
+/** Every "get a quote" button goes straight to the enquiry form. */
+export const quoteHref = "/contact#quote";
 
 export const socialLinks = [
   { href: "https://www.facebook.com/profile.php?id=61597761037497", label: "Facebook" },
@@ -30,7 +33,7 @@ export function organizationJsonLd() {
       "Local SEO",
       "Google Business Profile",
       "Meta Ads",
-      "Video marketing",
+      "Website security",
     ],
   };
 }

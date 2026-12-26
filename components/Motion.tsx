@@ -11,6 +11,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  *   data-reveal      — fades and rises into view
  *   data-stagger     — its children reveal one after another
  *   data-parallax    — drifts slightly as the page scrolls (desktop)
+ *   data-wipe        — before/after backdrop: the "after" photo wipes across
+ *                      as the section scrolls through, by tweening --wipe
  * Respects prefers-reduced-motion: content is shown without movement.
  */
 export default function Motion() {
@@ -53,6 +55,39 @@ export default function Motion() {
           stagger: 0.12,
           scrollTrigger: { trigger: group, start: "top 85%", once: true },
         });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-wipe]").forEach((section) => {
+        gsap.fromTo(
+          section,
+          { "--wipe": "100%" },
+          {
+            "--wipe": "0%",
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 70%",
+              end: "bottom 80%",
+              scrub: 0.6,
+            },
+          },
+        );
+        // Zoom the photos, not their clipped layers, so the divider stays aligned.
+        const layers = section.querySelectorAll(".exp__layer img");
+        gsap.fromTo(
+          layers,
+          { scale: 1.12 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          },
+        );
       });
 
       const art = document.querySelector<HTMLElement>("[data-parallax]");
