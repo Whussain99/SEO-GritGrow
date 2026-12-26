@@ -108,8 +108,8 @@ export default function HomePage() {
           <div>
             <h2 data-reveal>Straight talk. Real results.</h2>
             <p className="lead" data-reveal>
-              No jargon and no 12-month contracts to hide behind. You get a clear
-              plan, honest reporting and a reply through the quote form.
+              No jargon and nothing hidden. You get a clear plan, honest
+              reporting and a reply through the quote form.
             </p>
           </div>
           <div className="stats" data-stagger>
@@ -126,8 +126,8 @@ export default function HomePage() {
               <div className="stat__l">We come back within one working day</div>
             </div>
             <div className="stat">
-              <div className="stat__n">Stay</div>
-              <div className="stat__l">No long lock-in to hide behind</div>
+              <div className="stat__n">Secure</div>
+              <div className="stat__l">Website security included in our upper packages</div>
             </div>
           </div>
         </div>
