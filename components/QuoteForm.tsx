@@ -92,7 +92,7 @@ export default function QuoteForm({
   const describedBy = (key: keyof EnquiryErrors) => (errors[key] ? `${key}-error` : undefined);
 
   return (
-    <form ref={formRef} className="form" action={formAction} noValidate>
+    <form ref={formRef} id="quote" className="form" action={formAction} noValidate>
       {state.status === "error" && state.message && (
         <p className="form-error" role="alert">
           {state.message}
@@ -212,8 +212,7 @@ export default function QuoteForm({
           {[
             ["s-web", "Website"],
             ["s-seo", "Local SEO"],
-            ["s-ads", "Paid ads"],
-            ["s-video", "Video"],
+            ["s-ads", "Meta ads"],
           ].map(([id, label]) => (
             <span key={id} style={{ display: "contents" }}>
               <input type="checkbox" id={id} name="services" value={label} />

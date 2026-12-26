@@ -1,6 +1,6 @@
 import Link from "next/link";
 import CopyrightYear from "@/components/CopyrightYear";
-import { navLinks } from "@/lib/site";
+import { navLinks, quoteHref, socialLinks } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -25,11 +25,21 @@ export default function Footer() {
           <div>
             <ul>
               <li>
-                <Link href="/contact">Request a quote</Link>
+                <Link href={quoteHref}>Request a quote</Link>
+              </li>
+              <li>
+                <Link href="/meta-ads-for-tradespeople">Meta Ads for tradespeople</Link>
               </li>
               <li>
                 <Link href="/privacy">Privacy policy</Link>
               </li>
+              {socialLinks.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

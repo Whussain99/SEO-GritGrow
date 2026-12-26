@@ -1,12 +1,20 @@
 import Link from "next/link";
-import { pageMetadata, site } from "@/lib/site";
+import { pageMetadata, quoteHref, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "GritGrow | Marketing for Tradesmen",
+  title: site.title,
   description: site.description,
   path: "/",
   absoluteTitle: true,
 });
+
+// Badges on the yellow GG panel. Each one links to the services page.
+const heroBadges = [
+  { label: "Google ranking", pos: { top: "8%", left: "7%" }, rotate: "-6deg" },
+  { label: "Meta Ads", pos: { top: "21%", right: "6%" }, rotate: "4deg" },
+  { label: "Website SEO", pos: { bottom: "21%", left: "6%" }, rotate: "-3deg" },
+  { label: "More calls", pos: { bottom: "8%", right: "7%" }, rotate: "5deg" },
+];
 
 export default function HomePage() {
   return (
@@ -28,7 +36,7 @@ export default function HomePage() {
               trade that gets its hands dirty.
             </p>
             <div className="hero__ctas" data-reveal>
-              <Link className="btn" href="/contact">
+              <Link className="btn" href={quoteHref}>
                 Get a free quote{" "}
                 <span className="arrow" aria-hidden="true">
                   &rarr;
@@ -40,21 +48,21 @@ export default function HomePage() {
             </div>
             <p className="hero__scroll">Scroll to explore</p>
           </div>
-          <div className="hero__art" data-parallax aria-hidden="true">
-            <span
-              className="badge"
-              style={{ top: "12%", left: "8%", transform: "rotate(-6deg)" }}
-            >
-              Google ranking
+          <nav className="hero__art" data-parallax aria-label="Our services">
+            {heroBadges.map((b) => (
+              <Link
+                key={b.label}
+                className="badge"
+                href="/services"
+                style={{ ...b.pos, ["--r" as string]: b.rotate } as React.CSSProperties}
+              >
+                {b.label}
+              </Link>
+            ))}
+            <span className="big" aria-hidden="true">
+              GG
             </span>
-            <span
-              className="badge"
-              style={{ bottom: "14%", right: "8%", transform: "rotate(5deg)" }}
-            >
-              More calls
-            </span>
-            <span className="big">GG</span>
-          </div>
+          </nav>
         </div>
       </section>
 
@@ -82,8 +90,8 @@ export default function HomePage() {
               <span className="num">03</span>
               <h3>Ads that pay back</h3>
               <p>
-                Targeted Google and social campaigns, tracked to enquiries, not
-                vanity clicks.
+                Targeted Facebook and Instagram ads, two new ones every month,
+                tracked to enquiries, not vanity clicks.
               </p>
             </article>
           </div>
@@ -100,8 +108,8 @@ export default function HomePage() {
           <div>
             <h2 data-reveal>Straight talk. Real results.</h2>
             <p className="lead" data-reveal>
-              No jargon and no 12-month contracts to hide behind. You get a clear
-              plan, honest reporting and a reply through the quote form.
+              No jargon and nothing hidden. You get a clear plan, honest
+              reporting and a reply through the quote form.
             </p>
           </div>
           <div className="stats" data-stagger>
@@ -118,8 +126,8 @@ export default function HomePage() {
               <div className="stat__l">We come back within one working day</div>
             </div>
             <div className="stat">
-              <div className="stat__n">Stay</div>
-              <div className="stat__l">No long lock-in to hide behind</div>
+              <div className="stat__n">Secure</div>
+              <div className="stat__l">Website security included in our upper packages</div>
             </div>
           </div>
         </div>
@@ -164,7 +172,7 @@ export default function HomePage() {
             Tell us about your trade and area. We will come back with a plan
             within a day.
           </p>
-          <Link className="btn btn--dark" href="/contact" data-reveal>
+          <Link className="btn btn--dark" href={quoteHref} data-reveal>
             Get a free quote{" "}
             <span className="arrow" aria-hidden="true">
               &rarr;

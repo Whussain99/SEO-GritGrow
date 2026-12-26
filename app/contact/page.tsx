@@ -2,9 +2,9 @@ import QuoteForm from "@/components/QuoteForm";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Get a quote",
+  title: "Get a Free Marketing Quote",
   description:
-    "Request a free quote from GritGrow. Tell us your trade and area and we will come back within a day.",
+    "Get a free marketing quote for your trade business. Tell us your trade and area, and GritGrow will get back to you within a day.",
   path: "/contact",
 });
 

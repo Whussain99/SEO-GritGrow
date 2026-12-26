@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navLinks } from "@/lib/site";
+import { navLinks, quoteHref } from "@/lib/site";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -48,7 +48,7 @@ export default function Header() {
               </Link>
             ))}
           </nav>
-          <Link className="btn" href="/contact">
+          <Link className="btn" href={quoteHref}>
             Get a quote
           </Link>
           <button
