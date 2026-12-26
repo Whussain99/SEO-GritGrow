@@ -28,7 +28,7 @@ export default function Footer() {
                 <Link href={quoteHref}>Request a quote</Link>
               </li>
               <li>
-                <Link href="/meta-ads-agencies-for-tradespeople">Meta Ads providers compared</Link>
+                <Link href="/meta-ads-for-tradespeople">Meta Ads for tradespeople</Link>
               </li>
               <li>
                 <Link href="/privacy">Privacy policy</Link>

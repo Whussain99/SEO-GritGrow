@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
     "/services",
-    "/meta-ads-agencies-for-tradespeople",
+    "/meta-ads-for-tradespeople",
     "/about",
     "/contact",
     "/privacy",
