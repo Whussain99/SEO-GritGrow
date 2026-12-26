@@ -4,9 +4,13 @@ export const site = {
   name: "GritGrow",
   title: "Marketing Agency for Tradespeople in the UK | GritGrow",
   description:
-    "GritGrow helps UK tradespeople win more jobs with websites, local SEO, Google Ads and video. Fixed prices, no jargon and enquiries you can track.",
+    "GritGrow helps UK tradespeople win more jobs with websites, local SEO, Meta Ads and video. Fixed prices, no jargon and enquiries you can track.",
   defaultUrl: "https://gritgrow.co.uk",
 } as const;
+
+export const socialLinks = [
+  { href: "https://www.instagram.com/gritgrow1/", label: "Instagram" },
+] as const;
 
 export function organizationJsonLd() {
   const siteUrl = getSiteUrl();
@@ -19,11 +23,12 @@ export function organizationJsonLd() {
     logo: `${siteUrl}/apple-icon.png`,
     description: site.description,
     areaServed: { "@type": "Country", name: "United Kingdom" },
+    sameAs: socialLinks.map((link) => link.href),
     knowsAbout: [
       "Website design for tradespeople",
       "Local SEO",
       "Google Business Profile",
-      "Google Ads",
+      "Meta Ads",
       "Video marketing",
     ],
   };
