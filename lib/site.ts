@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 export const site = {
   name: "GritGrow",
-  title: "Marketing Agency for Tradespeople in the UK | GritGrow",
+  title: "Marketing Agency for Tradesmen in the UK | GritGrow",
   description:
-    "GritGrow helps UK tradespeople win more jobs with websites, local SEO and Meta Ads. Fixed prices, no jargon and enquiries you can track.",
+    "GritGrow is a UK marketing agency for tradesmen and tradespeople. Websites, local SEO and Meta Ads, with fixed prices and enquiries you can track.",
   defaultUrl: "https://gritgrow.co.uk",
 } as const;
 
@@ -29,6 +29,7 @@ export function organizationJsonLd() {
     areaServed: { "@type": "Country", name: "United Kingdom" },
     sameAs: socialLinks.map((link) => link.href),
     knowsAbout: [
+      "Marketing for tradesmen",
       "Website design for tradespeople",
       "Local SEO",
       "Google Business Profile",

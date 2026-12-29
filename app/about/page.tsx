@@ -60,7 +60,8 @@ export default function AboutPage() {
               who understands a job site, not just a dashboard.
             </p>
             <p data-reveal>
-              We combine web design, local search and paid advertising in one team,
+              We are a marketing agency for tradesmen, run by people who have worked
+              in the industry. We combine web design, local search and paid advertising in one team,
               so there is no hand-off between agencies and nothing gets lost.
             </p>
             <p data-reveal>

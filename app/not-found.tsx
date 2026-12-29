@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata({
+export const metadata = {
   title: "Page not found",
   description: "That page is not on the GritGrow website.",
-  path: "/404",
-});
+  // Do not inherit the home page canonical.
+  alternates: { canonical: null },
+};
 
 export default function NotFound() {
   return (

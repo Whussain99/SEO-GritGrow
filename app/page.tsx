@@ -30,17 +30,19 @@ export default function HomePage() {
         <div className="wrap hero__grid">
           <div className="hero__copy">
             <h1 data-hero-line>
+              <span className="hero__kicker">Marketing agency for tradesmen</span>{" "}
               <span className="line">
                 <span>More jobs.</span>
-              </span>
+              </span>{" "}
               <span className="line">
                 <span>Less chasing.</span>
               </span>
             </h1>
             <p className="lead" data-reveal>
+              GritGrow is a UK marketing agency for tradesmen and tradespeople.
               We build websites, get you found on Google and run ads that fill
-              your diary. Built for plumbers, electricians, roofers and every
-              trade that gets its hands dirty.
+              your diary, for plumbers, electricians, roofers and every trade
+              that gets its hands dirty.
             </p>
             <div className="hero__ctas" data-reveal>
               <Link className="btn" href={quoteHref}>
@@ -105,6 +107,10 @@ export default function HomePage() {
           <p style={{ marginTop: "2rem" }}>
             <Link className="text-link" href="/services">
               All services
+            </Link>{" "}
+            &nbsp;{" "}
+            <Link className="text-link" href="/marketing-for-tradesmen">
+              Guide to marketing for tradesmen
             </Link>
           </p>
         </div>

@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="footer__top">
           <div>
             <p>
-              GritGrow is a marketing agency for tradespeople. Straight talk,
+              GritGrow is a UK marketing agency for tradesmen. Straight talk,
               real results.
             </p>
           </div>
@@ -26,6 +26,9 @@ export default function Footer() {
             <ul>
               <li>
                 <Link href={quoteHref}>Request a quote</Link>
+              </li>
+              <li>
+                <Link href="/marketing-for-tradesmen">Marketing for tradesmen</Link>
               </li>
               <li>
                 <Link href="/meta-ads-for-tradespeople">Meta Ads for tradespeople</Link>
