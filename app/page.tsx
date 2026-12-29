@@ -102,7 +102,7 @@ export default function HomePage() {
             <article className="card">
               <span className="num">03</span>
               <h3>
-                <Link href="/meta-ads-for-tradespeople">Meta Ads</Link>
+                <Link href="/meta-ads-for-tradesmen">Meta Ads</Link>
               </h3>
               <p>
                 Targeted Facebook and Instagram ads, two new ones every month,
@@ -140,7 +140,7 @@ export default function HomePage() {
             {PRICES_CHECKED}.
           </p>
           <p style={{ marginTop: "1.5rem" }}>
-            <Link className="text-link" href="/meta-ads-for-tradespeople">
+            <Link className="text-link" href="/meta-ads-for-tradesmen">
               Why tailored advertising works harder
             </Link>
           </p>
@@ -216,7 +216,7 @@ export default function HomePage() {
           </h2>
           <FaqList groups={homeFaqs} />
           <p style={{ marginTop: "2rem" }}>
-            <Link className="text-link" href="/meta-ads-for-tradespeople#faq-title">
+            <Link className="text-link" href="/meta-ads-for-tradesmen#faq-title">
               See all questions and answers
             </Link>
           </p>

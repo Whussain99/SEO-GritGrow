@@ -17,10 +17,11 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // Addresses from the previous website, so Google and old links reach the
+  // Renamed pages and addresses from the previous website, so Google and old links reach the
   // current page instead of a "not found" page (which is marked noindex).
   async redirects() {
     return [
+      { source: "/meta-ads-for-tradespeople", destination: "/meta-ads-for-tradesmen", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/services.html", destination: "/services", permanent: true },
       { source: "/about.html", destination: "/about", permanent: true },

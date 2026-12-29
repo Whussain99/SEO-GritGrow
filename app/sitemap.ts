@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/website-design-for-tradesmen",
     "/seo-for-tradesmen",
     "/marketing-for-tradesmen",
-    "/meta-ads-for-tradespeople",
+    "/meta-ads-for-tradesmen",
     "/about",
     "/contact",
     "/privacy",

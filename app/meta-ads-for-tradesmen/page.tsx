@@ -4,7 +4,7 @@ import { faqGroups } from "@/lib/faqs";
 import CompareTable, { PRICES_CHECKED } from "@/components/CompareTable";
 import FaqList from "@/components/FaqList";
 
-const PATH = "/meta-ads-for-tradespeople";
+const PATH = "/meta-ads-for-tradesmen";
 
 export const metadata = pageMetadata({
   title: "Meta Ads for Tradesmen UK vs Checkatrade",

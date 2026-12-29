@@ -37,7 +37,7 @@ export default function Footer() {
                 <Link href="/marketing-for-tradesmen">Marketing for tradesmen</Link>
               </li>
               <li>
-                <Link href="/meta-ads-for-tradespeople">Meta Ads for tradesmen</Link>
+                <Link href="/meta-ads-for-tradesmen">Meta Ads for tradesmen</Link>
               </li>
               <li>
                 <Link href="/privacy">Privacy policy</Link>

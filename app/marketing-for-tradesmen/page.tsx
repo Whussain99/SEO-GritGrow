@@ -106,7 +106,7 @@ export default function MarketingForTradesmenPage() {
       related={[
         { href: "/website-design-for-tradesmen", label: "Website design for tradesmen" },
         { href: "/seo-for-tradesmen", label: "SEO for tradesmen" },
-        { href: "/meta-ads-for-tradespeople", label: "Meta Ads compared with Checkatrade" },
+        { href: "/meta-ads-for-tradesmen", label: "Meta Ads compared with Checkatrade" },
       ]}
       cta="Ready to hand over your marketing?"
     >
