@@ -14,11 +14,13 @@ const services = [
     title: "Websites",
     body: "Fast, mobile-first sites built around the enquiry. Quote forms, service pages for every job you do and proof that builds trust.",
     tag: "From a fixed price",
+    more: { href: "/website-design-for-tradesmen", label: "Website design for tradesmen" },
   },
   {
     title: "Local SEO and Google Business",
     body: 'We set up and sharpen your Google Business Profile, fix local search signals and build the pages that rank for "trade + town" searches.',
     tag: "Monthly",
+    more: { href: "/seo-for-tradesmen", label: "SEO for tradesmen" },
   },
   {
     title: "Meta Ads",

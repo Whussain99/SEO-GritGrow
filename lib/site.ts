@@ -44,6 +44,14 @@ export function jsonLdScript(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+/** Preview shown when a page is shared. File: public/og.png */
+const shareImage = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: "GritGrow, marketing agency for tradesmen",
+};
+
 export const navLinks = [
   { href: "/services", label: "Services" },
   { href: "/about", label: "About us" },
@@ -80,11 +88,13 @@ export function pageMetadata({
       siteName: site.name,
       locale: "en_GB",
       type: "website",
+      images: [shareImage],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: fullTitle,
       description,
+      images: [shareImage],
     },
   };
 }

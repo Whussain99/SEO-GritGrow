@@ -81,7 +81,9 @@ export default function HomePage() {
           <div className="grid grid--3" data-stagger>
             <article className="card">
               <span className="num">01</span>
-              <h3>Websites that convert</h3>
+              <h3>
+                <Link href="/website-design-for-tradesmen">Websites that convert</Link>
+              </h3>
               <p>
                 Fast, mobile-first sites with a clear quote form on every page,
                 so visitors can enquire without hunting for a contact route.
@@ -89,7 +91,9 @@ export default function HomePage() {
             </article>
             <article className="card">
               <span className="num">02</span>
-              <h3>Google visibility</h3>
+              <h3>
+                <Link href="/seo-for-tradesmen">Google visibility</Link>
+              </h3>
               <p>
                 Local SEO and a sharper Google Business Profile so you show up
                 when people search near you.
@@ -97,7 +101,9 @@ export default function HomePage() {
             </article>
             <article className="card">
               <span className="num">03</span>
-              <h3>Meta Ads</h3>
+              <h3>
+                <Link href="/meta-ads-for-tradespeople">Meta Ads</Link>
+              </h3>
               <p>
                 Targeted Facebook and Instagram ads, two new ones every month,
                 tracked to enquiries, not vanity clicks.

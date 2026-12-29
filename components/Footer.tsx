@@ -28,6 +28,12 @@ export default function Footer() {
                 <Link href={quoteHref}>Request a quote</Link>
               </li>
               <li>
+                <Link href="/website-design-for-tradesmen">Website design for tradesmen</Link>
+              </li>
+              <li>
+                <Link href="/seo-for-tradesmen">SEO for tradesmen</Link>
+              </li>
+              <li>
                 <Link href="/marketing-for-tradesmen">Marketing for tradesmen</Link>
               </li>
               <li>

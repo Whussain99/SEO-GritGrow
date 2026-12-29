@@ -192,7 +192,15 @@ export default function MarketingForTradesmenPage() {
             </table>
           </div>
           <p>
-            Weighing up adverts against a directory? See{" "}
+            More detail on{" "}
+            <Link className="text-link" href="/website-design-for-tradesmen">
+              website design
+            </Link>{" "}
+            and{" "}
+            <Link className="text-link" href="/seo-for-tradesmen">
+              SEO for tradesmen
+            </Link>
+            . Weighing up adverts against a directory? See{" "}
             <Link className="text-link" href="/meta-ads-for-tradespeople">
               Meta Ads compared with Checkatrade
             </Link>

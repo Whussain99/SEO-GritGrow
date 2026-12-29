@@ -73,7 +73,7 @@ export default function AboutPage() {
             {values.map((v) => (
               <article className="card" key={v.title}>
                 <span className="num">Values</span>
-                <h3>{v.title}</h3>
+                <h2>{v.title}</h2>
                 <p>{v.body}</p>
               </article>
             ))}
