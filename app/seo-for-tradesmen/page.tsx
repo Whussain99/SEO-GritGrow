@@ -86,7 +86,7 @@ export default function SeoForTradesmenPage() {
       ]}
       related={[
         { href: "/website-design-for-tradesmen", label: "Website design for tradesmen: what to include" },
-        { href: "/meta-ads-for-tradespeople", label: "Meta Ads for tradespeople, compared with Checkatrade" },
+        { href: "/meta-ads-for-tradespeople", label: "Meta Ads for tradesmen, compared with Checkatrade" },
       ]}
       cta="Want to show up when locals search?"
     />

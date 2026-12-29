@@ -4,7 +4,7 @@ export const site = {
   name: "GritGrow",
   title: "Marketing Agency for Tradesmen in the UK | GritGrow",
   description:
-    "GritGrow is a UK marketing agency for tradesmen and tradespeople. Websites, local SEO and Meta Ads, with fixed prices and enquiries you can track.",
+    "GritGrow is a marketing agency for tradesmen across the UK. Websites, local SEO and Meta Ads, with fixed prices and enquiries you can track.",
   defaultUrl: "https://gritgrow.co.uk",
 } as const;
 
@@ -30,7 +30,7 @@ export function organizationJsonLd() {
     sameAs: socialLinks.map((link) => link.href),
     knowsAbout: [
       "Marketing for tradesmen",
-      "Website design for tradespeople",
+      "Website design for tradesmen",
       "Local SEO",
       "Google Business Profile",
       "Meta Ads",

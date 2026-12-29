@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           <h2>1. Who we are</h2>
           <p>
             GritGrow (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a marketing agency for
-            tradespeople, based in the United Kingdom. We are the controller of the
+            tradesmen, based in the United Kingdom. We are the controller of the
             personal information described on this page. For privacy questions or
             requests, email{" "}
             <a className="text-link" href="mailto:mohammed.hussain@gritgrow.co.uk">

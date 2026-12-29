@@ -7,9 +7,9 @@ import beforeImg from "@/assets/images/renovation-before.jpg";
 import afterImg from "@/assets/images/renovation-after.jpg";
 
 export const metadata = pageMetadata({
-  title: "About GritGrow | Marketing Built for Tradespeople",
+  title: "About GritGrow | Marketing Built for Tradesmen",
   description:
-    "Meet GritGrow, a UK marketing agency for tradespeople. Straight talk, clear prices and reporting on real enquiries and jobs, not vanity metrics.",
+    "Meet GritGrow, a UK marketing agency for tradesmen. Straight talk, clear prices and reporting on real enquiries and jobs, not vanity metrics.",
   path: "/about",
   absoluteTitle: true,
 });
@@ -27,7 +27,7 @@ const experience = [
   },
   {
     title: "Construction background",
-    body: "We have worked in the construction industry ourselves, so we understand how tradespeople win work, price jobs and earn trust.",
+    body: "We have worked in the construction industry ourselves, so we understand how tradesmen win work, price jobs and earn trust.",
   },
   {
     title: "Leads where you want to work",
@@ -56,7 +56,7 @@ export default function AboutPage() {
         <div className="wrap split">
           <div>
             <p className="lead" data-reveal>
-              GritGrow exists because good tradespeople deserve a marketing partner
+              GritGrow exists because good tradesmen deserve a marketing partner
               who understands a job site, not just a dashboard.
             </p>
             <p data-reveal>

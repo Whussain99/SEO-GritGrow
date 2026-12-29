@@ -39,7 +39,7 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="lead" data-reveal>
-              GritGrow is a UK marketing agency for tradesmen and tradespeople.
+              GritGrow is a marketing agency for tradesmen across the UK.
               We build websites, get you found on Google and run ads that fill
               your diary, for plumbers, electricians, roofers and every trade
               that gets its hands dirty.

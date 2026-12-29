@@ -44,7 +44,7 @@ export default function ServiceDetail(p: ServiceDetailProps) {
         url,
         provider: { "@id": `${siteUrl}/#organization` },
         areaServed: { "@type": "Country", name: "United Kingdom" },
-        audience: { "@type": "Audience", audienceType: "Tradesmen and tradespeople" },
+        audience: { "@type": "Audience", audienceType: "Tradesmen" },
       },
     ],
   };

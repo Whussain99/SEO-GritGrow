@@ -103,7 +103,7 @@ export const faqGroups: FaqGroup[] = [
     trade: "Any trade",
     items: [
       {
-        q: "How much do Meta Ads cost for a tradesperson in the UK?",
+        q: "How much do Meta Ads cost for a tradesman in the UK?",
         a: "There are two parts: the management fee and the ad budget paid to Meta to show your ads. GritGrow's Leads package is £350 a month plus a £200 one-off setup, and your ad budget is agreed on a free call based on your trade and areas.",
       },
       {

@@ -7,7 +7,7 @@ import FaqList from "@/components/FaqList";
 const PATH = "/meta-ads-for-tradespeople";
 
 export const metadata = pageMetadata({
-  title: "Meta Ads for Tradespeople UK vs Checkatrade",
+  title: "Meta Ads for Tradesmen UK vs Checkatrade",
   description:
     "Facebook and Instagram ads for electricians, roofers, drainage, plumbers and builders. Prices, how they compare with Checkatrade, and common questions answered.",
   path: PATH,
@@ -18,7 +18,7 @@ const faqs = faqGroups.flatMap((g) => g.items);
 const tailored = [
   {
     title: "The enquiry is yours alone",
-    body: "Enquiries from your own ads come only to you. On directories and lead sites, the same homeowner can be comparing several tradespeople from the same list.",
+    body: "Enquiries from your own ads come only to you. On directories and lead sites, the same homeowner can be comparing several tradesmen from the same list.",
   },
   {
     title: "You choose the jobs and the areas",
@@ -47,7 +47,7 @@ export default function MetaAdsComparisonPage() {
           {
             "@type": "ListItem",
             position: 3,
-            name: "Meta Ads for tradespeople",
+            name: "Meta Ads for tradesmen",
             item: `${siteUrl}${PATH}`,
           },
         ],
@@ -75,10 +75,10 @@ export default function MetaAdsComparisonPage() {
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
             <Link href="/services">Services</Link> <span aria-hidden="true">/</span>{" "}
-            <span aria-current="page">Meta Ads for tradespeople</span>
+            <span aria-current="page">Meta Ads for tradesmen</span>
           </nav>
           <h1 className="compare-title">
-            Meta Ads for tradespeople in the UK
+            Meta Ads for tradesmen in the UK
           </h1>
           <p className="lead">
             How tailored Facebook and Instagram ads compare with a Checkatrade
