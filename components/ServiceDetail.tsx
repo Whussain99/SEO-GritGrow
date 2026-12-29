@@ -18,6 +18,8 @@ export type ServiceDetailProps = {
   faqs: Faq[];
   related: { href: string; label: string }[];
   cta: string;
+  /** Optional extra section, shown after what is included. */
+  children?: React.ReactNode;
 };
 
 /** Layout shared by the pages about a single service. */
@@ -89,6 +91,8 @@ export default function ServiceDetail(p: ServiceDetailProps) {
           </div>
         </div>
       </section>
+
+      {p.children}
 
       <section style={{ paddingTop: 0 }}>
         <div className="wrap">

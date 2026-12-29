@@ -86,7 +86,7 @@ export default function WebsiteDesignPage() {
       ]}
       related={[
         { href: "/seo-for-tradesmen", label: "SEO for tradesmen: how to show up on Google" },
-        { href: "/marketing-for-tradesmen", label: "Marketing for tradesmen: what to do first" },
+        { href: "/marketing-for-tradesmen", label: "Marketing for tradesmen, done for you" },
       ]}
       cta="Need a website that brings in work?"
     />

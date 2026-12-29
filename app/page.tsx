@@ -116,7 +116,7 @@ export default function HomePage() {
             </Link>{" "}
             &nbsp;{" "}
             <Link className="text-link" href="/marketing-for-tradesmen">
-              Guide to marketing for tradesmen
+              Marketing for tradesmen, done for you
             </Link>
           </p>
         </div>
